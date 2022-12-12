@@ -1,0 +1,22 @@
+{
+  "inbounds": [
+    {
+      "tag": "from-a",
+      "listen": "10.77.24.2",
+      "port": 40080,
+      "protocol": "socks",
+      "settings": {
+        "auth": "noauth",
+        "udp": true,
+        "ip": "10.77.24.2"
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "tag": "direct",
+      "protocol": "freedom",
+      "settings": {}
+    }
+  ]
+}

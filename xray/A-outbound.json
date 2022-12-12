@@ -1,0 +1,9 @@
+{
+  "tag": "via-b",
+  "protocol": "socks",
+  "sendThrough": "10.77.24.1",
+  "settings": {
+    "address": "10.77.24.2",
+    "port": 40080
+  }
+}

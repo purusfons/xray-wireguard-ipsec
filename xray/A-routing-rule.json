@@ -1,0 +1,6 @@
+{
+  "type": "field",
+  "inboundTag": ["xhttp-in"],
+  "domain": ["geosite:anthropic", "geosite:openai"],
+  "outboundTag": "via-b"
+}

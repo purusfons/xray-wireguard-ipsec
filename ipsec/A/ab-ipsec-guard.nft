@@ -1,0 +1,18 @@
+add table inet ab_ipsec_guard
+flush table inet ab_ipsec_guard
+
+table inet ab_ipsec_guard {
+    chain input {
+        type filter hook input priority -10; policy accept;
+        ip saddr 10.77.24.2 ip daddr 10.77.24.1 ipsec in reqid 7421 counter accept
+        ip daddr 10.77.24.1 counter drop
+        ip saddr 10.77.24.2 counter drop
+    }
+
+    chain output {
+        type filter hook output priority -10; policy accept;
+        ip saddr 10.77.24.1 ip daddr 10.77.24.2 ipsec out reqid 7421 counter accept
+        ip daddr 10.77.24.2 counter drop
+        ip saddr 10.77.24.1 counter drop
+    }
+}

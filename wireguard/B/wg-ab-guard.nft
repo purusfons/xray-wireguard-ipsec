@@ -1,0 +1,12 @@
+add table inet wg_ab_guard
+delete table inet wg_ab_guard
+table inet wg_ab_guard {
+    chain protect_input {
+        type filter hook input priority -10; policy accept;
+        ip daddr 10.77.24.2 iifname != "wg-ab" counter drop
+    }
+    chain protect_output {
+        type filter hook output priority -10; policy accept;
+        ip daddr 10.77.24.1 oifname != "wg-ab" counter drop
+    }
+}
